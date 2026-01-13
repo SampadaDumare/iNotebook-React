@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, Link } from 'react'
 import { useHistory } from 'react-router-dom/cjs/react-router-dom.min';
 
 const Login = (props) => {
@@ -29,6 +29,10 @@ const Login = (props) => {
         setCredentials({...credentials, [e.target.name] : e.target.value});
     }
 
+    const handleOnClick = ()=>{
+        history.push("/signup");
+    }
+
     return (
         <div>
             <form className='container mt-3' onSubmit={handleSubmit}>
@@ -43,6 +47,7 @@ const Login = (props) => {
                     <input type="password" className="form-control" name='password' value={credentials.password} onChange={onChange} id="password" />
                 </div>
                 <button type="submit" className="btn btn-primary">Submit</button>
+                <p><a onClick={handleOnClick} href="/signup">Create new account</a></p>
             </form>
         </div>
     )
