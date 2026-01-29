@@ -78,7 +78,7 @@ router.post('/login',[
             return res.status(400).json({success, error: "Please enter valid credentials"})
         }
 
-        //compare password entered by user with hash of password inside out db
+        //compare password entered by user with hash of password inside db
         const passwordCompare = await bcrypt.compare(password, user.password);
         if(!passwordCompare){
             return res.status(400).json({error: "Please enter valid credentials"})

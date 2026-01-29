@@ -5,9 +5,14 @@ const NoteState = (props) => {
     const host = "http://localhost:5000";
     const notesInitial = [];
     const [notes, setNotes] = useState(notesInitial)
-    
+
     // Get all a note
     const getAllNote = async () => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            console.log("No token found. Please login.");
+            return;
+        }
         // API call
         const response = await fetch(`${host}/api/notes/fetchallnotes`, {
             method: "GET",
@@ -17,8 +22,12 @@ const NoteState = (props) => {
             }
         })
         const json = await response.json();
-        
-        setNotes(json);
+
+        if (response.ok) {
+            setNotes(json);   // only if success
+        } else {
+            console.log("Error:", json);
+        }
     }
 
     // Add a note
@@ -30,7 +39,7 @@ const NoteState = (props) => {
                 'Content-Type': 'application/json',
                 'auth-token': localStorage.getItem('token')
             },
-            body: JSON.stringify({title, description, tag})
+            body: JSON.stringify({ title, description, tag })
         })
         const note = await response.json();
         setNotes(notes.concat(note));
@@ -61,7 +70,7 @@ const NoteState = (props) => {
                 'Content-Type': 'application/json',
                 'auth-token': localStorage.getItem('token')
             },
-            body: JSON.stringify({title, description, tag})
+            body: JSON.stringify({ title, description, tag })
         })
         console.log(response);
 

@@ -35,7 +35,7 @@ const Notes = () => {
 
   return (
     <>
-      {/* Modal  */}
+      {/* Modal  for editing*/}
       <button ref={ref} type="button" className="d-none btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
         Launch demo modal
       </button>
